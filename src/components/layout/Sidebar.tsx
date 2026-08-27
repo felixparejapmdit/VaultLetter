@@ -60,7 +60,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenIngest }) => {
 
   return (
     <aside
-      className="glass-panel"
+      className="glass-panel desktop-sidebar"
       style={{
         width: '240px',
         borderRight: '1px solid var(--glass-border)',

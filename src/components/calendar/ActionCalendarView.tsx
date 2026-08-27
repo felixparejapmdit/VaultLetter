@@ -74,7 +74,7 @@ export const ActionCalendarView: React.FC = () => {
   };
 
   return (
-    <div className="animate-fade-in" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div className="animate-fade-in page-container">
       {/* Header */}
       <div
         style={{
@@ -95,7 +95,7 @@ export const ActionCalendarView: React.FC = () => {
         </div>
 
         {/* Filter Pills */}
-        <div className="glass-panel" style={{ display: 'flex', padding: '3px', borderRadius: '8px', gap: '4px' }}>
+        <div className="glass-panel" style={{ display: 'flex', padding: '3px', borderRadius: '8px', gap: '4px', flexWrap: 'wrap' }}>
           {(['ALL', 'PENDING', 'OVERDUE', 'COMPLETED'] as const).map((mode) => (
             <button
               key={mode}
@@ -122,13 +122,7 @@ export const ActionCalendarView: React.FC = () => {
       </div>
 
       {/* Main Grid: Calendar Month vs Agenda List */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1.7fr)',
-          gap: '24px',
-        }}
-      >
+      <div className="responsive-grid-calendar">
         {/* Month Calendar Box */}
         <div className="glass-card" style={{ padding: '20px' }}>
           <div

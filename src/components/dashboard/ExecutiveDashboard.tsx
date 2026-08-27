@@ -54,12 +54,12 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onOpenIn
   };
 
   return (
-    <div className="animate-fade-in" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div className="animate-fade-in page-container">
       {/* Header Banner */}
       <div
         className="glass-card"
         style={{
-          padding: '24px',
+          padding: '20px',
           background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(99, 102, 241, 0.08) 100%)',
           display: 'flex',
           justifyContent: 'space-between',
@@ -71,7 +71,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onOpenIn
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
             <Building size={18} color="var(--accent-cyan)" />
-            <h1 style={{ fontSize: '22px', fontWeight: 800, letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontSize: '20px', fontWeight: 800, letterSpacing: '-0.02em' }}>
               Letter Dashboard
             </h1>
           </div>
@@ -80,17 +80,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onOpenIn
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          {letters.length === 0 && (
-            <button
-              className="glass-button"
-              onClick={seedMockLetters}
-              style={{ borderColor: 'var(--accent-cyan)', color: 'var(--accent-cyan)' }}
-            >
-              <Sparkles size={14} />
-              <span>Load Sample Letters</span>
-            </button>
-          )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <button className="glass-button" onClick={handleExportBackup}>
             <Download size={14} />
             <span>Backup Letters</span>
@@ -103,13 +93,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onOpenIn
       </div>
 
       {/* Metrics Row */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '16px',
-        }}
-      >
+      <div className="responsive-metrics-grid">
         {/* Outgoing WC */}
         <div className="glass-card" style={{ padding: '18px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
@@ -254,13 +238,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onOpenIn
       </div>
 
       {/* Main Grid: Urgent Action Items & Category Distribution */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.8fr) minmax(0, 1.2fr)',
-          gap: '24px',
-        }}
-      >
+      <div className="responsive-grid-dashboard">
         {/* Urgent Action Feed */}
         <div className="glass-card" style={{ padding: '20px' }}>
           <div

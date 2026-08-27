@@ -1,4 +1,11 @@
 import React, { useState } from 'react';
+import {
+  LayoutDashboard,
+  FileText,
+  Plus,
+  CalendarCheck,
+  Settings,
+} from 'lucide-react';
 import { AuthCryptoProvider, useAuthCrypto } from './context/AuthCryptoContext';
 import { LetterProvider, useLetters } from './context/LetterContext';
 import { MacTitleBar } from './components/layout/MacTitleBar';
@@ -13,7 +20,7 @@ import { VaultLockScreen } from './components/auth/VaultLockScreen';
 
 const MainLayout: React.FC = () => {
   const { isUnlocked } = useAuthCrypto();
-  const { activeTab } = useLetters();
+  const { activeTab, setActiveTab } = useLetters();
   const [isIngestOpen, setIsIngestOpen] = useState(false);
 
   if (!isUnlocked) {
@@ -26,12 +33,20 @@ const MainLayout: React.FC = () => {
       <MacTitleBar onOpenIngest={() => setIsIngestOpen(true)} />
 
       {/* Main Body Layout */}
-      <div style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 52px)' }}>
-        {/* Left Sidebar */}
+      <div style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 52px)', position: 'relative' }}>
+        {/* Left Sidebar (Desktop) */}
         <Sidebar onOpenIngest={() => setIsIngestOpen(true)} />
 
         {/* Content Area */}
-        <main style={{ flex: 1, overflowY: 'auto', maxHeight: 'calc(100vh - 52px)' }}>
+        <main
+          className="main-content-scroll"
+          style={{
+            flex: 1,
+            overflowY: 'auto',
+            maxHeight: 'calc(100vh - 52px)',
+            width: '100%',
+          }}
+        >
           {activeTab === 'dashboard' && (
             <ExecutiveDashboard onOpenIngest={() => setIsIngestOpen(true)} />
           )}
@@ -42,6 +57,49 @@ const MainLayout: React.FC = () => {
           {activeTab === 'settings' && <SettingsView />}
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation Bar (< 768px) */}
+      <nav className="mobile-bottom-nav">
+        <button
+          className={`mobile-bottom-item ${activeTab === 'dashboard' ? 'active' : ''}`}
+          onClick={() => setActiveTab('dashboard')}
+        >
+          <LayoutDashboard size={20} />
+          <span>Dashboard</span>
+        </button>
+
+        <button
+          className={`mobile-bottom-item ${activeTab === 'registry' ? 'active' : ''}`}
+          onClick={() => setActiveTab('registry')}
+        >
+          <FileText size={20} />
+          <span>Letters</span>
+        </button>
+
+        <button
+          className="mobile-bottom-item primary-action"
+          onClick={() => setIsIngestOpen(true)}
+          title="Add New Letter"
+        >
+          <Plus size={24} />
+        </button>
+
+        <button
+          className={`mobile-bottom-item ${activeTab === 'calendar' ? 'active' : ''}`}
+          onClick={() => setActiveTab('calendar')}
+        >
+          <CalendarCheck size={20} />
+          <span>Tasks</span>
+        </button>
+
+        <button
+          className={`mobile-bottom-item ${activeTab === 'settings' ? 'active' : ''}`}
+          onClick={() => setActiveTab('settings')}
+        >
+          <Settings size={20} />
+          <span>Settings</span>
+        </button>
+      </nav>
 
       {/* Ingest Modal */}
       <IntelligentIngestModal

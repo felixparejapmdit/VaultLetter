@@ -77,7 +77,7 @@ export const SettingsView: React.FC = () => {
   };
 
   return (
-    <div className="animate-fade-in" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '900px' }}>
+    <div className="animate-fade-in page-container" style={{ maxWidth: '900px' }}>
       {/* Header */}
       <div>
         <h1 style={{ fontSize: '20px', fontWeight: 800, letterSpacing: '-0.02em' }}>
@@ -105,7 +105,7 @@ export const SettingsView: React.FC = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
             gap: '12px',
             fontSize: '12px',
           }}
@@ -153,7 +153,7 @@ export const SettingsView: React.FC = () => {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="responsive-form-grid-2">
             <div>
               <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)' }}>
                 NEW PASSWORD

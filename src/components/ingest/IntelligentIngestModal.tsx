@@ -368,16 +368,10 @@ export const IntelligentIngestModal: React.FC<IntelligentIngestModalProps> = ({
           )}
 
           {step === 'review' && (
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 0.8fr)',
-                gap: '24px',
-              }}
-            >
+            <div className="responsive-grid-ingest">
               {/* Left Column: Form Details */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div className="responsive-form-grid-2">
                   <div>
                     <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)' }}>
                       LETTER NUMBER
@@ -423,7 +417,7 @@ export const IntelligentIngestModal: React.FC<IntelligentIngestModalProps> = ({
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div className="responsive-form-grid-2">
                   <div>
                     <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)' }}>
                       FROM (SENDER)
@@ -448,7 +442,7 @@ export const IntelligentIngestModal: React.FC<IntelligentIngestModalProps> = ({
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
+                <div className="responsive-form-grid-3">
                   <div>
                     <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)' }}>
                       CATEGORY

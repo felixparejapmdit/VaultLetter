@@ -35,17 +35,18 @@ export const MacTitleBar: React.FC<MacTitleBarProps> = ({ onOpenIngest }) => {
       className="glass-panel"
       style={{
         height: '52px',
-        padding: '0 16px',
+        padding: '0 14px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         borderBottom: '1px solid var(--glass-border)',
         zIndex: 40,
+        gap: '12px',
       }}
     >
       {/* Left: macOS Traffic Lights & Title */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <div
             className="mac-traffic-dot red"
             onClick={lockVault}
@@ -74,6 +75,7 @@ export const MacTitleBar: React.FC<MacTitleBarProps> = ({ onOpenIngest }) => {
               alignItems: 'center',
               justifyContent: 'center',
               boxShadow: 'var(--shadow-glow-cyan)',
+              flexShrink: 0,
             }}
           >
             <Shield size={16} color="#ffffff" />
@@ -84,6 +86,7 @@ export const MacTitleBar: React.FC<MacTitleBarProps> = ({ onOpenIngest }) => {
                 VaultLetter
               </span>
               <span
+                className="desktop-only"
                 style={{
                   fontSize: '10px',
                   fontWeight: 700,
@@ -104,30 +107,31 @@ export const MacTitleBar: React.FC<MacTitleBarProps> = ({ onOpenIngest }) => {
       {/* Center: Global Search Bar */}
       <div
         style={{
-          flex: '0 1 360px',
+          flex: '1 1 280px',
+          maxWidth: '360px',
           display: 'flex',
           alignItems: 'center',
           position: 'relative',
         }}
       >
         <Search
-          size={15}
+          size={14}
           style={{
             position: 'absolute',
-            left: '12px',
+            left: '10px',
             color: 'var(--text-muted)',
             pointerEvents: 'none',
           }}
         />
         <input
           type="text"
-          placeholder="Search any letter, number, or topic..."
+          placeholder="Search letters..."
           value={filters.searchQuery}
           onChange={(e) => setFilters((prev) => ({ ...prev, searchQuery: e.target.value }))}
           className="glass-input"
           style={{
-            paddingLeft: '34px',
-            paddingRight: '12px',
+            paddingLeft: '32px',
+            paddingRight: '10px',
             height: '32px',
             fontSize: '12px',
           }}
@@ -135,10 +139,10 @@ export const MacTitleBar: React.FC<MacTitleBarProps> = ({ onOpenIngest }) => {
       </div>
 
       {/* Right: Role, Theme, New Letter Button & Lock */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
         {/* Role Switcher */}
         <button
-          className="glass-button"
+          className="glass-button desktop-only"
           onClick={toggleRole}
           title="Switch view between Admin and Staff"
           style={{ padding: '4px 10px', height: '32px', fontSize: '12px' }}
@@ -158,9 +162,9 @@ export const MacTitleBar: React.FC<MacTitleBarProps> = ({ onOpenIngest }) => {
           {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
         </button>
 
-        {/* Add Letter Action */}
+        {/* Add Letter Action (Desktop) */}
         <button
-          className="glass-button primary"
+          className="glass-button primary desktop-only"
           onClick={onOpenIngest}
           style={{ height: '32px', padding: '0 12px', fontSize: '12px' }}
         >
@@ -181,7 +185,7 @@ export const MacTitleBar: React.FC<MacTitleBarProps> = ({ onOpenIngest }) => {
           }}
         >
           <Lock size={13} color={isUnlocked ? 'var(--accent-emerald)' : 'var(--accent-rose)'} />
-          <span style={{ color: isUnlocked ? 'var(--accent-emerald)' : 'var(--accent-rose)' }}>
+          <span className="desktop-only" style={{ color: isUnlocked ? 'var(--accent-emerald)' : 'var(--accent-rose)' }}>
             {isUnlocked ? 'Unlocked' : 'Locked'}
           </span>
         </button>

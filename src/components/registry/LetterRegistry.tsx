@@ -91,7 +91,7 @@ Exported from VaultLetter on ${new Date().toLocaleDateString()}
   };
 
   return (
-    <div className="animate-fade-in" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div className="animate-fade-in page-container">
       {/* Header & Controls */}
       <div
         style={{
@@ -316,13 +316,7 @@ Exported from VaultLetter on ${new Date().toLocaleDateString()}
         </div>
       ) : viewMode === 'grid' ? (
         /* Grid Cards View */
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-            gap: '16px',
-          }}
-        >
+        <div className="responsive-cards-grid">
           {filteredLetters.map((letter) => (
             <div
               key={letter.id}
