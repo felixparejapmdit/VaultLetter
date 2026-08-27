@@ -1,0 +1,17 @@
+{
+  "name": "VaultLetter - Letter Management & Tracker",
+  "short_name": "VaultLetter",
+  "description": "Private and offline construction letter management and compliance tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
